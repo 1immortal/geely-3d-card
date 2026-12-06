@@ -4,7 +4,7 @@
  * Vanilla web component, no build step, no external dependencies.
  * https://github.com/1immortal/geely-3d-card - MIT License
  */
-const GEC_VERSION = '1.9.0';
+const GEC_VERSION = '1.9.1';
 const GEC_BAD = ['unknown', 'unavailable', 'none', ''];
 
 /* One command queue per car (entity prefix), shared by every card instance on the page.
@@ -979,6 +979,22 @@ class Geely3DCard extends HTMLElement {
     // Refresh Data reads the car rather than commanding it, so it is never held back.
     return ids.some((id) => (String(id).includes(p) || id === clim) && id !== this._id('button', 'refresh_data'));
   }
+  _isOpeningCall(domain, service, data) {
+    // Commands that open the car: a busy retry must not go out after something
+    // else (another card, the app, or Lock) may already have closed it (geely-connect v1.64.1).
+    const raw = data && data.entity_id;
+    const id = Array.isArray(raw) ? raw[0] : raw;
+    const key = id ? String(id).split('.').pop() : '';
+    if (domain === 'lock' && service === 'unlock') return true;
+    if (domain === 'cover' && service === 'open_cover') return true;
+    if (domain === 'button' && service === 'press' && (key.endsWith('_unlock_trunk') || key.endsWith('_unlock_frunk'))) return true;
+    if (domain === 'switch' && service === 'turn_on' && key.endsWith('_window_ventilation')) return true;
+    if (domain === 'climate' && service === 'set_preset_mode') {
+      const p = String((data && data.preset_mode) || '').toLowerCase().replace(/[_-]+/g, ' ');
+      if (p === 'rapid cooling') return true;
+    }
+    return false;
+  }
   _isNoop(domain, service, data) {
     const id = data && typeof data.entity_id === 'string' ? data.entity_id : null;
     const s = id && this._s(id);
@@ -1032,7 +1048,7 @@ class Geely3DCard extends HTMLElement {
           return true;
         } catch (e) {
           err = e;
-          if (!car || attempt === 1 || !this._pcIsBusyErr(e)) break;
+          if (!car || attempt === 1 || !this._pcIsBusyErr(e) || this._isOpeningCall(domain, service, data)) break;
           await this._pcDelay(gap);
         }
       }
@@ -1866,7 +1882,7 @@ class Geely3DCard extends HTMLElement {
         return { ok: true };
       } catch (err) {
         lastErr = err;
-        if (!this._pcIsBusyErr(err) || attempt === 3) break;
+        if (!this._pcIsBusyErr(err) || attempt === 3 || this._isOpeningCall(d, s, data)) break;
         await this._pcDelay(backoffs[attempt]);
       }
     }
