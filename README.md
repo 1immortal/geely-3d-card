@@ -5,7 +5,7 @@
 [![HACS](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
 [![License: MIT](https://img.shields.io/github/license/1immortal/geely-3d-card)](LICENSE)
 
-A polished Lovelace card for Geely cars in Home Assistant — drag-to-rotate 360° view, battery and range, charging, climate, tires, lock, and a pre-conditioning panel. Built for the **EX5**, and also supporting the **E5**, the **EX2 / E2 / EX2 Max**, and the **Starray EM-i (PHEV)**. Full **English** and **Hebrew (RTL)** UI, light and dark themes.
+A polished Lovelace card for Geely cars in Home Assistant — drag-to-rotate 360° view, battery and range, charging, climate, tires, lock, and a pre-conditioning panel. Built for the **EX5**, and also supporting the **E5**, the **EX2 / E2 / EX2 Max**, and the **Starray EM-i (PHEV)**. Full **English**, **German**, and **Hebrew (RTL)** UI, light and dark themes.
 
 It is a front-end for the excellent **[Geely Connect](https://github.com/YossiKon/geely-connect)** integration by **[@YossiKon](https://github.com/YossiKon)** — all the car data and commands come from that integration.
 
@@ -26,7 +26,7 @@ It is a front-end for the excellent **[Geely Connect](https://github.com/YossiKo
 - Tire pressures in **bar**, **psi** or **kPa**, cabin and outside temperature, service warning
 - **Pre-conditioning** panel: temperature, Normal / Rapid Cooling / Rapid Warming, seats, defrost, scheduled start with a 24-hour picker
 - **Find car** opens an in-card map (or honk & flash); optional car-shaped map pin
-- English (LTR) and Hebrew (RTL), light and dark, one column on phones and two columns on wide sections
+- English and German (LTR) and Hebrew (RTL), light and dark, one column on phones and two columns on wide sections
 - Every block hides itself when the car does not have the entity — trims without a sunroof or ventilated seats just work
 - Vanilla web component: no build step, no external dependencies
 
@@ -136,7 +136,7 @@ Set `model` if auto-detection picks the wrong profile: `ex5`, `e5`, `ex2`, `star
 ```yaml
 type: custom:geely-3d-card
 entity_prefix: my_geely_ex5_1234
-language: auto        # auto, en or he
+language: auto        # auto, en, de or he
 model: ex5            # or auto / e5 / ex2 / starray_emi
 color: silver
 image_source: geely   # or local (files under /local/geely-ex5/...)
@@ -164,7 +164,7 @@ precond_settings_entity: input_text.geely_precond_settings
 | `type` | string | **required** | `custom:geely-3d-card` |
 | `entity_prefix` | string | **required** | Shared prefix of the car's entities, e.g. `my_geely_ex5_1234` |
 | `model` | string | `auto` | `auto`, `ex5`, `e5`, `ex2`, `starray_emi` or `generic`. Auto-detection reads the car's device (model / name) in the device registry, then the prefix |
-| `language` | string | `auto` | `auto` (Hebrew if your HA language is Hebrew, otherwise English), `en` or `he` |
+| `language` | string | `auto` | `auto` (follows a supported Home Assistant language, otherwise English), `en`, `de` or `he` |
 | `title` | string | model name | Card title |
 | `climate_entity` | string | auto-detected | Pre-conditioning climate entity. Auto-detection looks for `climate.<prefix>_climate`, then any climate entity whose name matches the end of the prefix. Set it if detection picks nothing or the wrong entity |
 | `service_warning_days` | number | `14` | Show the service chip when days to service ≤ this |
@@ -527,7 +527,7 @@ language: he
 - Hebrew relative times no longer show the number twice (“לפני שעתיים (2)”).
 
 ### 1.8.1
-- The visual editor now includes language, tire unit, charge start/stop, find-car action, map marker, time format, and pre-conditioning helper entities (in an expandable section), plus `image_base` when using local images. Labels are Hebrew when Home Assistant's language is Hebrew.
+- The visual editor now includes language, tire unit, charge start/stop, find-car action, map marker, time format, and pre-conditioning helper entities (in an expandable section), plus `image_base` when using local images. Editor labels follow a supported Home Assistant language.
 - Saving the editor without changes no longer injects defaults or drops unknown keys. Changing the model resets the paint color only in Geely image mode, and never touches `image_base`.
 
 ### 1.8.0
