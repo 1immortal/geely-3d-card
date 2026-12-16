@@ -515,6 +515,10 @@ language: he
 
 ## Changelog
 
+### 1.9.2
+- **German:** full German (Deutsch) translation of the card and the visual editor, with German number formatting. `language: auto` follows Home Assistant when it is set to German, or set `language: de`. Contributed by [@ftonat](https://github.com/ftonat) in [#1](https://github.com/1immortal/geely-3d-card/pull/1).
+- The visual editor's field labels now also follow the German language, not only Hebrew or English.
+
 ### 1.9.1
 - A busy refusal (8070, “the last request has not yet been executed”) is no longer retried for commands that open the car: Unlock, Unlock Trunk, Unlock Frunk, opening the windows, sunroof or sunshade, turning window ventilation on, and starting Rapid Cooling. The error is shown and you press again. Lock, close, Rapid Warming, charge, find, seats, defrost and the rest still get one quiet retry (pre-conditioning keeps its existing retries for those). This matches the built-in geely-connect cards in v1.64.1, so a refused Unlock cannot go out again after something else has locked the car.
 

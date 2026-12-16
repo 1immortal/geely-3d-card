@@ -4,7 +4,7 @@
  * Vanilla web component, no build step, no external dependencies.
  * https://github.com/1immortal/geely-3d-card - MIT License
  */
-const GEC_VERSION = '1.9.1';
+const GEC_VERSION = '1.9.2';
 const GEC_BAD = ['unknown', 'unavailable', 'none', ''];
 
 /* One command queue per car (entity prefix), shared by every card instance on the page.
@@ -2652,7 +2652,7 @@ class Geely3DCardEditor extends HTMLElement {
     const root = this.shadowRoot;
     const he = GEC_language(this._hass) === 'he';
     this.setAttribute('dir', he ? 'rtl' : 'ltr');
-    const labels = GEC_EDITOR_I18N[he ? 'he' : 'en'];
+    const labels = GEC_EDITOR_I18N[GEC_language(this._hass)] || GEC_EDITOR_I18N.en;
     const data = this._formData();
     const schema = this._schema();
     const color = data.color;
