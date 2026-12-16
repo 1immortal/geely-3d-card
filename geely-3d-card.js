@@ -102,6 +102,12 @@ function GEC_cdnFrameUrl(model, color, frame) {
 }
 
 
+function GEC_language(hass) {
+  const language = String(hass?.locale?.language || hass?.language || 'en').toLowerCase().split('-')[0];
+  if (language === 'he' || language === 'iw') return 'he';
+  return language === 'de' ? 'de' : 'en';
+}
+
 const GEC_I18N = {
   en: {
     loading: 'Loading…', drag: 'Drag to rotate', details: 'Details & controls', yes: 'Confirm', no: 'Cancel',
@@ -152,6 +158,161 @@ const GEC_I18N = {
     c_unlock_frunk: 'Open the front trunk?', c_unlock_trunk: 'Unlock the trunk?',
     seat_heat_rear_left: 'Rear left seat heating', seat_heat_rear_right: 'Rear right seat heating',
     seat_vent_rear_left: 'Rear left seat ventilation', seat_vent_rear_right: 'Rear right seat ventilation',
+  },
+  de: {
+    loading: 'Wird geladen …',
+    drag: 'Zum Drehen ziehen',
+    details: 'Details und Bedienung',
+    yes: 'Bestätigen',
+    no: 'Abbrechen',
+    connected: 'Verbunden',
+    disconnected: 'Offline',
+    home: 'Zu Hause',
+    away: 'Unterwegs',
+    engine_on: 'Motor läuft',
+    parked: 'Geparkt',
+    updated: 'Aktualisiert {t}',
+    car_reported: 'Letzte Fahrzeugmeldung {t}',
+    now: 'gerade eben',
+    reported: 'Fahrzeugmeldung {t}',
+    synced: 'Letzter Abruf {t}',
+    stale: 'Daten veraltet',
+    service_due: 'Wartung fällig',
+    charged: 'Voll geladen',
+    eta: 'Fertig um {t}',
+    t_queued: 'Warte auf das Fahrzeug …',
+    t_noop: 'Bereits eingestellt',
+    locked: 'Verriegelt',
+    unlocked: 'Entriegelt',
+    door_driver: 'Fahrertür offen',
+    door_passenger: 'Beifahrertür offen',
+    door_rear_left: 'Tür hinten links offen',
+    door_rear_right: 'Tür hinten rechts offen',
+    trunk: 'Kofferraum offen',
+    hood: 'Motorhaube offen',
+    windows_open: 'Fenster offen',
+    sunroof_open: 'Panoramadach offen',
+    service_overdue: 'Wartung überfällig',
+    service_today: 'Wartung heute',
+    service_tomorrow: 'Wartung morgen',
+    service_days: 'Wartung in {n} Tagen',
+    service_km: 'Wartung in {n} km',
+    battery_range: 'Akku und Reichweite',
+    full_range: 'Voll geladen: {n} km',
+    km: 'km',
+    kw: 'kW',
+    min: 'Min.',
+    h: 'Std.',
+    charging: 'Lädt',
+    plugged: 'Angeschlossen',
+    unplugged: 'Nicht angeschlossen',
+    power: 'Leistung',
+    to_full: 'Bis voll',
+    temperature: 'Temperatur',
+    cabin: 'Innen',
+    outside: 'Außen',
+    tires: 'Reifendruck',
+    unlock: 'Entriegeln',
+    lock: 'Verriegeln',
+    precond: 'Standklima',
+    climate_off: 'Klima aus',
+    start_charge: 'Laden starten',
+    stop_charge: 'Laden stoppen',
+    find: 'Fahrzeug finden',
+    refresh: 'Aktualisieren',
+    find_map_title: 'Wo steht mein Auto?',
+    find_navigate: 'Route starten',
+    find_waze: 'Waze',
+    find_honk: 'Hupen und blinken',
+    find_close: 'Schließen',
+    loc_unavailable: 'Standort nicht verfügbar',
+    c_honk: 'Fahrzeug hupen und blinken lassen?',
+    pc_title: 'Standklima',
+    pc_temp: 'Temperatur',
+    pc_auto: 'Normal',
+    pc_rapid_cool: 'Schnell kühlen',
+    pc_rapid_warm: 'Schnell heizen',
+    pc_defrost: 'Frontscheibe enteisen',
+    pc_wheel: 'Lenkradheizung',
+    pc_seat_heat: 'Sitzheizung',
+    pc_seat_vent: 'Sitzlüftung',
+    pc_driver: 'Fahrerseite',
+    pc_passenger: 'Beifahrerseite',
+    pc_winvent: 'Fensterlüftung',
+    pc_now: 'Jetzt starten',
+    pc_at: 'Start um',
+    pc_stop: 'Stoppen',
+    pc_cool: 'Kühlen',
+    pc_heat: 'Heizen',
+    pc_note: 'Das Fahrzeug schaltet die Klimatisierung nach der vorgesehenen Laufzeit automatisch aus.',
+    c_precond: 'Standklima aus der Ferne starten?',
+    t_pc_sched: 'Standklima geplant',
+    t_pc_json: 'Einstellungen sind zu umfangreich zum Speichern',
+    pc_sending: 'Sende Befehl {n}/{t} …',
+    pc_some_failed: 'Nicht alle Befehle waren erfolgreich: {items}',
+    pc_hour: 'Stunde',
+    pc_minute: 'Minute',
+    charger_ctrl_1: 'Wallbox',
+    charger_ctrl_2: 'steuern',
+    odometer: 'Kilometerstand',
+    to_service: 'Bis zur Wartung',
+    consumption: 'Verbrauch',
+    last_trip: 'Letzte Fahrt',
+    kwh100: 'kWh/100 km',
+    seat_heat_driver: 'Sitzheizung Fahrerseite',
+    seat_heat_passenger: 'Sitzheizung Beifahrerseite',
+    seat_vent_driver: 'Sitzlüftung Fahrerseite',
+    seat_vent_passenger: 'Sitzlüftung Beifahrerseite',
+    windows: 'Fenster',
+    sunroof: 'Panoramadach',
+    sunshade: 'Sonnenrollo',
+    defrost: 'Enteisen',
+    open: 'Öffnen',
+    close: 'Schließen',
+    is_open: 'offen',
+    is_closed: 'geschlossen',
+    unavailable: 'nicht verfügbar',
+    on: 'An',
+    off: 'Aus',
+    opt_off: 'Aus',
+    opt_low: 'Niedrig',
+    opt_medium: 'Mittel',
+    opt_high: 'Hoch',
+    no_controls: 'Keine Bedienelemente verfügbar',
+    c_unlock: 'Fahrzeug entriegeln?',
+    c_start: 'Laden starten?',
+    c_stop: 'Laden stoppen?',
+    c_open_all_windows: 'Fenster öffnen?',
+    c_open_sunroof: 'Panoramadach öffnen?',
+    c_open_sunshade: 'Sonnenrollo öffnen?',
+    t_sent: 'An Fahrzeug gesendet',
+    t_unlock: 'Entriegelungsbefehl gesendet',
+    t_lock: 'Verriegelungsbefehl gesendet',
+    t_clim_on: 'Standklima eingeschaltet',
+    t_clim_off: 'Standklima ausgeschaltet',
+    t_start: 'Ladestart gesendet',
+    t_stop: 'Ladestopp gesendet',
+    t_find: 'Das Fahrzeug hupt und blinkt',
+    t_refresh: 'Daten werden aktualisiert …',
+    t_updated: 'Aktualisiert',
+    t_err: 'Fehler: {m}',
+    t_failed: 'Befehl fehlgeschlagen',
+    no_prefix: 'geely-3d-card: "entity_prefix" ist erforderlich (z. B. my_geely_ex5_1234)',
+    fuel: 'Kraftstoff',
+    fuel_range: 'Kraftstoffreichweite',
+    combined: 'Gesamtreichweite: {n} km',
+    ev_range: 'Elektrische Reichweite',
+    litres: 'l',
+    fuel_flap: 'Tankklappe offen',
+    frunk: 'Vorderer Kofferraum',
+    trunk_btn: 'Kofferraum',
+    unlock_btn: 'Entriegeln',
+    c_unlock_frunk: 'Vorderen Kofferraum öffnen?',
+    c_unlock_trunk: 'Kofferraum entriegeln?',
+    seat_heat_rear_left: 'Sitzheizung hinten links',
+    seat_heat_rear_right: 'Sitzheizung hinten rechts',
+    seat_vent_rear_left: 'Sitzlüftung hinten links',
+    seat_vent_rear_right: 'Sitzlüftung hinten rechts',
   },
   he: {
     loading: 'טוען…', drag: 'גררו לסיבוב', details: 'פרטים ובקרות', yes: 'אישור', no: 'ביטול',
@@ -388,16 +549,14 @@ class Geely3DCard extends HTMLElement {
   /* ---------- i18n ---------- */
   _langOf(hass) {
     const l = this._cfg.language;
-    if (l === 'he' || l === 'en') return l;
-    const sys = String((hass && ((hass.locale && hass.locale.language) || hass.language)) || 'en').toLowerCase();
-    return sys.startsWith('he') || sys.startsWith('iw') ? 'he' : 'en';
+    return Object.hasOwn(GEC_I18N, l) ? l : GEC_language(hass);
   }
   _t(key, vars) {
     let s = (GEC_I18N[this._lang] || GEC_I18N.en)[key] ?? GEC_I18N.en[key] ?? key;
     if (vars) for (const [k, v] of Object.entries(vars)) s = s.replace(`{${k}}`, v);
     return s;
   }
-  get _locale() { return this._lang === 'he' ? 'he-IL' : 'en-US'; }
+  get _locale() { return { de: 'de-DE', he: 'he-IL', en: 'en-US' }[this._lang] || 'en-US'; }
 
   /* ---------- helpers ---------- */
   _id(domain, key) { return `${domain}.${this._cfg.prefix}_${key}`; }
@@ -2238,6 +2397,43 @@ const GEC_EDITOR_I18N = {
     opt_tire_default: 'Default (bar)',
     stale_minutes: 'Old-data warning after (minutes, 0 = off)',
   },
+  de: {
+    entity_prefix: 'Entitätspräfix',
+    climate_entity: 'Klima-Entität (optional)',
+    language: 'Sprache',
+    model: 'Modell',
+    color: 'Lackfarbe',
+    image_source: 'Fahrzeugbilder',
+    image_base: 'Lokaler Bildordner',
+    tire_unit: 'Einheit für den Reifendruck',
+    charge_start_entity: 'Entität zum Starten des Ladens',
+    charge_stop_entity: 'Entität zum Stoppen des Ladens',
+    charger_switch_entity: 'Wallbox-Schalter (optional)',
+    find_action: 'Aktion für die Fahrzeugsuche',
+    map_marker: 'Kartenmarkierung',
+    time_format: 'Zeitformat',
+    precond: 'Standklima',
+    precond_schedule_entity: 'Helfer für die Startzeit',
+    precond_schedule_enabled_entity: 'Helfer zum Aktivieren der Startzeit',
+    precond_settings_entity: 'Helfer für die Klimaeinstellungen',
+    opt_auto: 'Automatisch',
+    opt_model_auto: 'Automatisch (anhand der Entitäten)',
+    opt_generic: 'Allgemein',
+    opt_img_auto: 'Automatisch (lokal, sonst Geely)',
+    opt_img_geely: 'Geely (Online-Bilder)',
+    opt_img_local: 'Lokale Dateien',
+    opt_find_default: 'Standard',
+    opt_find_map: 'Karte',
+    opt_find_honk: 'Hupen und blinken',
+    opt_marker_default: 'Standard (Fahrzeug)',
+    opt_marker_car: 'Fahrzeug',
+    opt_marker_ha: 'Home-Assistant-Standard',
+    opt_time_default: 'Standard',
+    opt_time_24: '24 Stunden',
+    opt_time_12: '12 Stunden',
+    opt_tire_default: 'Standard (bar)',
+    stale_minutes: 'Warnung bei veralteten Daten nach (Minuten, 0 = aus)',
+  },
   he: {
     entity_prefix: 'קידומת ישויות',
     climate_entity: 'ישות מיזוג (רשות)',
@@ -2288,12 +2484,8 @@ class Geely3DCardEditor extends HTMLElement {
     this._config = { ...(config || {}) };
     this._render();
   }
-  _he() {
-    const lang = String((this._hass && this._hass.language) || '').toLowerCase();
-    return lang === 'he' || lang === 'iw' || lang.startsWith('he-');
-  }
   _t(key) {
-    const pack = GEC_EDITOR_I18N[this._he() ? 'he' : 'en'];
+    const pack = GEC_EDITOR_I18N[GEC_language(this._hass)];
     return pack[key] || GEC_EDITOR_I18N.en[key] || key;
   }
   _modelKey() {
@@ -2324,6 +2516,7 @@ class Geely3DCardEditor extends HTMLElement {
       { name: 'language', selector: { select: { mode: 'dropdown', options: [
         { value: 'auto', label: t('opt_auto') },
         { value: 'en', label: 'English' },
+        { value: 'de', label: 'Deutsch' },
         { value: 'he', label: 'עברית' },
       ] } } },
       { name: 'model', selector: { select: { mode: 'dropdown', options: [
@@ -2457,7 +2650,7 @@ class Geely3DCardEditor extends HTMLElement {
   _esc(s) { return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   _render() {
     const root = this.shadowRoot;
-    const he = this._he();
+    const he = GEC_language(this._hass) === 'he';
     this.setAttribute('dir', he ? 'rtl' : 'ltr');
     const labels = GEC_EDITOR_I18N[he ? 'he' : 'en'];
     const data = this._formData();
